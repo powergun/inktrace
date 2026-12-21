@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inktrace"
+version = "0.1.0"
+description = "Trace two-tone PNG drawings into clean, designer-friendly SVG, steered by a Sergent copilot."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "sergent-py>=0.1.0",
+    "pydantic>=2.13.5,<3",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "contourpy>=1.2",
+    "pillow>=10.1",
+    "typer>=0.12",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+inktrace = "inktrace.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inktrace"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/inktrace", "README.md", "docs"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
